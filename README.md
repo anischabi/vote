@@ -2,7 +2,7 @@
 
 Projet du cours MGL850. Le résultat d'un scrutin est public, mais personne ne sait qui a voté quoi (Semaphore). Le votant ne paie rien : l'organisation paie son inscription et son vote (ERC-4337).
 
-Le rapport du projet est dans [rapport.pdf](rapport.pdf).
+Le rapport du projet est dans [rapport.pdf](rapport.pdf). La vidéo de démonstration (4 min 49, sans son) est dans [demo-vote.mp4](demo-vote.mp4).
 
 ## Essayer sans rien installer
 
