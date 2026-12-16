@@ -1,0 +1,1421 @@
+/* Style « interface pixel » (écran rétro des années 80-90), avec les couleurs de l'affiche des années 70.
+   Sarcelle = inscription · orange = vote (et boutons) · prune = clôture · moutarde = résultats
+   olive = confirmé · brique = erreur ou refus.
+   Cadres doubles (bord épais + filet intérieur), police rétro (IBM Plex Mono) pour titres, étiquettes et boutons,
+   police normale pour les phrases (plus lisible).
+   La base des formulaires vient de Pico CSS (main.ts). Ses couleurs et polices sont remplacées ici.
+   Polices du projet ou du système seulement : rien n'est téléchargé ailleurs (cela révélerait l'adresse IP du votant). */
+
+:root {
+    --papier: #f5ebd7;
+    --fiche: #fffaf0;
+    --encre: #2b2118;
+    --encre-douce: #6a5a48;
+    --filet: #cdb995;
+    --sarcelle: #1f6f78;
+    --sarcelle-pale: #dcecea;
+    --orange: #d9622b;
+    --orange-fonce: #b44c1c;
+    --orange-pale: #fbe3d4;
+    --moutarde: #e3a72f;
+    --moutarde-pale: #fbefd2;
+    --prune: #6e3b5c;
+    --prune-pale: #efdfe8;
+    --olive: #5f7a2e;
+    --olive-pale: #e7eed6;
+    --brique: #a63a2b;
+    --brique-pale: #f6dfda;
+    --pixel: "IBM Plex Mono", ui-monospace, monospace;
+    --texte: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+    /* Cadre double : bord épais, espace, filet intérieur. */
+    --double: inset 0 0 0 3px var(--fiche), inset 0 0 0 5px var(--encre);
+    /* Les bandes de couleur, de haut en bas. */
+    --bandes: linear-gradient(
+        to bottom,
+        var(--sarcelle) 0 25%,
+        var(--moutarde) 25% 50%,
+        var(--orange) 50% 75%,
+        var(--brique) 75% 100%
+    );
+}
+
+/* Les variables de Pico, aux couleurs du projet. */
+:root[data-theme="light"] {
+    --pico-font-family: var(--texte);
+    --pico-font-family-sans-serif: var(--texte);
+    --pico-font-family-monospace: var(--mono);
+    --pico-border-radius: 0;
+    --pico-border-width: 3px;
+    --pico-background-color: var(--papier);
+    --pico-color: var(--encre);
+    --pico-muted-color: var(--encre-douce);
+    --pico-muted-border-color: var(--filet);
+    --pico-h1-color: var(--encre);
+    --pico-h2-color: var(--encre);
+    --pico-h3-color: var(--encre);
+    --pico-primary: var(--orange-fonce);
+    --pico-primary-background: var(--orange);
+    --pico-primary-border: var(--encre);
+    --pico-primary-underline: rgba(180, 76, 28, 0.5);
+    --pico-primary-hover: var(--orange-fonce);
+    --pico-primary-hover-background: var(--orange-fonce);
+    --pico-primary-hover-border: var(--encre);
+    --pico-primary-focus: rgba(217, 98, 43, 0.25);
+    --pico-primary-inverse: #fff;
+    --pico-form-element-background-color: var(--fiche);
+    --pico-form-element-active-background-color: #fff;
+    --pico-form-element-border-color: var(--encre);
+    --pico-form-element-active-border-color: var(--encre);
+    --pico-form-element-focus-color: var(--sarcelle);
+    --pico-form-element-placeholder-color: #a3937b;
+    --pico-card-background-color: var(--fiche);
+    --pico-text-selection-color: rgba(227, 167, 47, 0.4);
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* Trame de points très légère, comme un écran. */
+    background-image: radial-gradient(rgba(43, 33, 24, 0.07) 1px, transparent 1px);
+    background-size: 6px 6px;
+}
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 2.25rem 1.25rem 3rem;
+}
+
+/* ---------- Police rétro : titres, étiquettes, boutons, champs ---------- */
+h1,
+h2,
+h3,
+.surtitre,
+.etiquette,
+.logo,
+.reseau,
+.pastille,
+.frise,
+.tampon,
+.visa,
+.compte-a-rebours,
+.numero-section,
+.chiffre,
+.pourcent,
+.total,
+legend,
+label,
+button,
+input,
+select,
+.exemple-lien,
+.pied {
+    font-family: var(--pixel);
+}
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    text-shadow: 4px 4px 0 var(--filet);
+}
+h2 {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+code,
+.adresse {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    overflow-wrap: anywhere;
+}
+.surtitre,
+.etiquette {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--encre-douce);
+}
+.surtitre {
+    margin-bottom: 0.5rem;
+}
+.sous-titre {
+    margin-bottom: 1.75rem;
+    color: var(--encre-douce);
+}
+.aide {
+    font-size: 0.9rem;
+    color: var(--encre-douce);
+}
+.apres-tampon {
+    margin-top: 0.9rem;
+}
+.note-fin {
+    margin: 0.75rem 0 0;
+}
+
+/* ---------- En-tête ---------- */
+.entete {
+    background: var(--fiche);
+    border-bottom: 3px solid var(--encre);
+}
+.entete::after {
+    content: "";
+    display: block;
+    height: 12px;
+    background: var(--bandes);
+    border-top: 3px solid var(--encre);
+}
+.entete-interieur {
+    max-width: 66rem;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.8rem 1.25rem;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    color: var(--encre);
+    text-decoration: none;
+}
+.logo:hover {
+    color: var(--encre);
+}
+/* La case cochée d'un bulletin, en pixels. */
+.sceau {
+    display: inline-grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 3px solid var(--encre);
+    background: var(--moutarde);
+    box-shadow: inset 0 0 0 2px var(--fiche);
+    color: var(--encre);
+    font-size: 1rem;
+    line-height: 1;
+}
+.compte {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+}
+/* Réseau : 1re case de la pastille du compte. Anvil sur papier, Sepolia en inversé (fond foncé). */
+.reseau {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.6rem;
+    border-right: 3px solid var(--encre);
+    background: var(--fiche);
+    color: var(--encre);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.reseau.ethereum {
+    background: var(--encre);
+    color: var(--fiche);
+}
+.reseau.ethereum .pastille-texte small {
+    color: var(--filet);
+}
+.icone-reseau {
+    height: 0.95rem;
+    width: auto;
+}
+.pastille {
+    display: inline-flex;
+    align-items: stretch;
+    border: 3px solid var(--encre);
+    background: var(--sarcelle-pale);
+    font-size: 0.75rem;
+}
+/* Compte : motif de l'adresse + adresse, puis le solde dans une case séparée. */
+.pastille-adresse,
+.pastille-solde {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.6rem;
+}
+.pastille-solde {
+    border-left: 3px solid var(--encre);
+    background: var(--fiche);
+}
+/* Petit titre au-dessus de chaque valeur (Adresse, Solde). */
+.pastille-texte {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+.pastille-texte small {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    color: var(--encre-douce);
+}
+.avatar-compte {
+    height: 1.1rem;
+    width: 1.1rem;
+    background: var(--fiche);
+    outline: 2px solid var(--encre);
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+    border-top: 3px solid var(--encre);
+    background: var(--fiche);
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--encre-douce);
+}
+
+/* ---------- Fiches : cadre double, bandeau de couleur à l'intérieur ---------- */
+.carte {
+    --teinte: var(--encre);
+    --teinte-texte: #fff;
+    position: relative;
+    display: block;
+    background: var(--fiche);
+    border: 4px solid var(--encre);
+    box-shadow: var(--double);
+    padding: 1.4rem 1.5rem;
+    margin-bottom: 1.75rem;
+}
+.carte.sarcelle {
+    --teinte: var(--sarcelle);
+}
+.carte.orange {
+    --teinte: var(--orange);
+}
+.carte.prune {
+    --teinte: var(--prune);
+}
+.carte.moutarde {
+    --teinte: var(--moutarde);
+    --teinte-texte: var(--encre);
+}
+.carte.olive {
+    --teinte: var(--olive);
+}
+@media (max-width: 34rem) {
+    .carte {
+        padding: 1.1rem 1rem;
+    }
+}
+.carte h2 {
+    margin-top: 0;
+    font-size: 1.15rem;
+    margin-bottom: 0.8rem;
+}
+.carte > :last-child {
+    margin-bottom: 0;
+}
+/* Bandeau : posé à l'intérieur du filet, comme un onglet plein. */
+.tete-fiche {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: calc(-1.4rem + 8px) calc(-1.5rem + 8px) 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--teinte);
+    color: var(--teinte-texte);
+    border: 3px solid var(--encre);
+}
+@media (max-width: 34rem) {
+    .tete-fiche {
+        margin: calc(-1.1rem + 8px) calc(-1rem + 8px) 1rem;
+        padding: 0.55rem 0.75rem;
+    }
+}
+.tete-fiche h2 {
+    margin: 0;
+    font-size: 1rem;
+    color: inherit;
+}
+.tete-fiche .surtitre {
+    white-space: nowrap;
+    margin: 0;
+    color: inherit;
+    opacity: 0.9;
+}
+/* Une fiche entière qui sert de lien. */
+a.carte {
+    color: var(--encre);
+    text-decoration: none;
+}
+a.carte:hover {
+    background: var(--orange-pale);
+    box-shadow:
+        inset 0 0 0 3px var(--orange-pale),
+        inset 0 0 0 5px var(--encre);
+}
+
+/* ---------- Accueil ---------- */
+.une {
+    text-align: center;
+    padding: 1rem 0 2.25rem;
+}
+.une h1 {
+    font-size: 3.6rem;
+    text-shadow: 5px 5px 0 var(--filet);
+}
+.une .chapeau {
+    font-size: 1.15rem;
+    color: var(--encre-douce);
+    margin: 0;
+}
+.une .filets {
+    width: 10rem;
+    height: 15px;
+    margin: 1.2rem auto 0;
+    background: var(--bandes);
+    border: 3px solid var(--encre);
+}
+.grille-deux {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1.75rem;
+}
+@media (max-width: 44rem) {
+    .grille-deux {
+        grid-template-columns: 1fr;
+    }
+}
+.grille-deux .carte p {
+    color: var(--encre-douce);
+}
+.exemple-lien {
+    display: block;
+    padding: 0.5rem 0.7rem;
+    border: 3px solid var(--encre);
+    box-shadow: inset 2px 2px 0 rgba(43, 33, 24, 0.15);
+    background: #fff;
+    font-size: 0.75rem;
+    color: var(--encre);
+    overflow-wrap: anywhere;
+    margin-bottom: 0.9rem;
+}
+.etapes-accueil {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+@media (max-width: 44rem) {
+    .etapes-accueil {
+        grid-template-columns: 1fr;
+    }
+}
+.etapes-accueil li {
+    list-style: none;
+    margin: 0;
+}
+.etapes-accueil b {
+    font-family: var(--pixel);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+.etapes-accueil p {
+    margin: 0.4rem 0 0;
+    color: var(--encre-douce);
+    font-size: 0.95rem;
+}
+.chiffre {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 0.7rem;
+    border: 3px solid var(--encre);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+    background: var(--teinte, var(--encre));
+}
+.chiffre.sarcelle {
+    --teinte: var(--sarcelle);
+}
+.chiffre.orange {
+    --teinte: var(--orange);
+}
+.chiffre.prune {
+    --teinte: var(--prune);
+}
+
+/* ---------- Page de vote : frise (onglets) en haut, puis deux colonnes ---------- */
+.colonnes {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 0 1.75rem;
+    align-items: start;
+}
+.colonne-droite {
+    position: sticky;
+    top: 1rem;
+}
+@media (max-width: 52rem) {
+    .colonnes {
+        grid-template-columns: 1fr;
+    }
+    .colonne-droite {
+        position: static;
+    }
+}
+
+.frise {
+    position: relative;
+    margin: 0 0 2rem;
+    padding-top: 1.4rem; /* place du repère « maintenant » */
+}
+.frise-repere {
+    position: absolute;
+    top: 0;
+    transform: translateX(-0.45rem);
+    font-family: var(--pixel);
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.frise-barre {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: 1.4rem;
+    border: 4px solid var(--encre);
+    box-shadow: var(--double);
+}
+.frise-segment {
+    --teinte: var(--sarcelle);
+    --pale: var(--sarcelle-pale);
+    background: var(--teinte);
+}
+.frise-segment + .frise-segment {
+    border-left: 4px solid var(--encre);
+}
+.frise-segment.orange {
+    --teinte: var(--orange);
+    --pale: var(--orange-pale);
+}
+.frise-segment.prune {
+    --teinte: var(--prune);
+    --pale: var(--prune-pale);
+}
+/* Passé : couleur pleine. En cours : rayé. À venir : pâle. */
+.frise-segment.actuel {
+    background: repeating-linear-gradient(45deg, var(--teinte) 0 6px, var(--pale) 6px 10px);
+}
+.frise-segment.a-venir {
+    background: var(--pale);
+}
+.frise-noms {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 0.35rem;
+    font-family: var(--pixel);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--encre-douce);
+}
+.frise-noms .actuel {
+    color: var(--encre);
+    font-weight: 700;
+}
+.frise-dates {
+    position: relative;
+    height: 1.2rem;
+    font-family: var(--pixel);
+    font-size: 0.75rem;
+}
+.frise-dates span {
+    position: absolute;
+    top: 0.1rem;
+    transform: translateX(-50%);
+    text-align: center;
+    white-space: nowrap;
+}
+.frise-dates small {
+    display: block;
+    color: var(--encre-douce);
+}
+.frise-jour {
+    margin: 0.6rem 0 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--encre-douce);
+}
+
+/* ---------- Tampons : étiquettes pixel ---------- */
+.tampon {
+    display: inline-block;
+    padding: 0.35rem 0.7rem;
+    border: 3px solid currentColor;
+    box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4px currentColor;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--brique);
+    background: #fff;
+    margin: 0;
+}
+.tampon.inscription {
+    color: var(--sarcelle);
+}
+.tampon.vote {
+    color: var(--orange-fonce);
+}
+.tampon.ferme {
+    color: var(--prune);
+}
+.tampon.ok {
+    color: var(--olive);
+}
+.tampon.refus {
+    color: var(--brique);
+}
+.ligne-tampon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+.compte-a-rebours {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--encre-douce);
+}
+.visa {
+    display: inline-block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    padding: 0.25rem 0.5rem;
+    border: 3px solid currentColor;
+}
+.visa.ok {
+    color: var(--olive);
+    background: var(--olive-pale);
+}
+.visa.alerte {
+    color: var(--brique);
+    background: var(--brique-pale);
+}
+
+/* ---------- Registre : lignes pointillées ---------- */
+.registre {
+    margin: 0 0 1rem;
+}
+.registre .rangee {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 3px dotted var(--filet);
+}
+.registre .valeur {
+    text-align: right;
+    font-weight: 700;
+}
+.registre .chiffre-registre {
+    font-family: var(--pixel);
+    font-size: 1.15rem;
+}
+.pied-fiche {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+/* ---------- Notices (étapes expliquées dans une fiche) ---------- */
+.notice {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    counter-reset: notice;
+}
+.notice li {
+    list-style: none;
+    counter-increment: notice;
+    position: relative;
+    margin: 0;
+    padding: 0.35rem 0 0.35rem 2.3rem;
+}
+.notice li::before {
+    content: counter(notice);
+    position: absolute;
+    left: 0;
+    top: 0.3rem;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 3px solid var(--encre);
+    background: var(--teinte, var(--moutarde));
+    color: #fff;
+    font-family: var(--pixel);
+    font-size: 0.75rem;
+}
+.encart {
+    border: 3px dashed currentColor;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.92rem;
+}
+.encart.avertissement {
+    color: #7a4b00;
+    background: var(--moutarde-pale);
+}
+
+/* ---------- Bulletin : cases carrées pixel ---------- */
+.bulletin {
+    border: 4px solid var(--encre);
+    box-shadow: var(--double);
+    background: var(--fiche);
+    padding: 8px;
+    margin: 0 0 1.25rem;
+}
+.bulletin legend {
+    float: left;
+    width: 100%;
+    padding: 0.5rem 0.8rem;
+    margin-bottom: 4px;
+    background: var(--encre);
+    color: var(--moutarde);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+.bulletin label.case-vote {
+    clear: both;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0.8rem 0.8rem;
+    border-top: 3px dotted var(--filet);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.case-vote:first-of-type {
+    border-top: none;
+}
+.case-vote:hover {
+    background: var(--orange-pale);
+}
+.case-vote.choisie {
+    background: var(--orange);
+    color: #fff;
+}
+.bulletin input[type="radio"] {
+    appearance: none;
+    width: 1.8rem;
+    height: 1.8rem;
+    margin: 0;
+    flex: none;
+    border: 3px solid var(--encre);
+    border-radius: 0;
+    background: #fff;
+    cursor: pointer;
+}
+/* Cochée : un carré plein dans la case. */
+.bulletin input[type="radio"]:checked {
+    background: var(--encre);
+    border-color: var(--encre);
+    box-shadow: inset 0 0 0 4px #fff;
+}
+.bulletin input[type="radio"]:focus-visible {
+    outline: 3px solid var(--sarcelle);
+    outline-offset: 2px;
+}
+
+/* ---------- Résultats : jauges à segments, une couleur par option ---------- */
+.resultat {
+    --couleur: var(--sarcelle);
+    margin-bottom: 1rem;
+}
+.resultat.c1 {
+    --couleur: var(--orange);
+}
+.resultat.c2 {
+    --couleur: var(--moutarde);
+}
+.resultat.c3 {
+    --couleur: var(--olive);
+}
+.resultat.c4 {
+    --couleur: var(--prune);
+}
+.resultat.c5 {
+    --couleur: var(--brique);
+}
+.resultat .tete-resultat {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.35rem;
+}
+.resultat .tete-resultat > span:first-child::before {
+    content: "";
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.45rem;
+    border: 2px solid var(--encre);
+    background: var(--couleur);
+    vertical-align: -0.05rem;
+}
+.resultat .pourcent {
+    font-size: 0.85rem;
+}
+.jauge {
+    height: 1.5rem;
+    padding: 3px;
+    border: 3px solid var(--encre);
+    background: #fff;
+}
+.jauge div {
+    height: 100%;
+    background: repeating-linear-gradient(to right, var(--couleur) 0 10px, transparent 10px 13px);
+    transition: width 0.4s;
+}
+.total {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    border-top: 3px solid var(--encre);
+    padding-top: 0.6rem;
+}
+
+/* ---------- Formulaires : champs pixel ---------- */
+label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+label .aide {
+    font-family: var(--texte);
+    text-transform: none;
+}
+input:not([type="checkbox"], [type="radio"]),
+select,
+textarea {
+    border-width: 3px;
+    box-shadow: inset 2px 2px 0 rgba(43, 33, 24, 0.12);
+}
+input:not([type="checkbox"], [type="radio"]):focus,
+select:focus,
+textarea:focus {
+    box-shadow:
+        inset 2px 2px 0 rgba(43, 33, 24, 0.12),
+        0 0 0 3px var(--moutarde);
+}
+input:not([type="checkbox"], [type="radio"]) {
+    font-size: 0.9rem;
+}
+textarea {
+    min-height: 7rem;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+}
+.ligne {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+.ligne input {
+    margin-bottom: 0;
+}
+.deux-colonnes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 1rem;
+}
+@media (max-width: 32rem) {
+    .deux-colonnes {
+        grid-template-columns: 1fr;
+    }
+}
+/* Section numérotée du formulaire « Organiser ». */
+.section-formulaire {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 2rem 0 0.9rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 3px dotted var(--encre);
+    font-size: 1.1rem;
+}
+.section-formulaire:first-child {
+    margin-top: 0;
+}
+.numero-section {
+    --teinte: var(--sarcelle);
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    flex: none;
+    border: 3px solid var(--encre);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+    background: var(--teinte);
+    color: #fff;
+    font-size: 0.95rem;
+}
+.numero-section.n2 {
+    --teinte: var(--orange);
+}
+.numero-section.n3 {
+    --teinte: var(--moutarde);
+}
+.numero-section.n4 {
+    --teinte: var(--prune);
+}
+.recap .registre .valeur {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+}
+.recap button {
+    margin-top: 0.5rem;
+}
+#ajouter-option {
+    margin: 0.25rem 0 1.25rem;
+}
+/* Les dates s'affichent mieux en chiffres normaux (la police pixel est trop large). */
+input[type="datetime-local"] {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    min-width: 0;
+    width: 100%;
+}
+
+/* ---------- Boutons pixel : relief clair en haut, sombre en bas ---------- */
+button,
+button[type="submit"] {
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--orange);
+    color: #fff;
+    border: 3px solid var(--encre);
+    box-shadow:
+        inset -3px -3px 0 rgba(0, 0, 0, 0.28),
+        inset 3px 3px 0 rgba(255, 255, 255, 0.3);
+}
+button:hover:not(:disabled),
+button[type="submit"]:hover:not(:disabled) {
+    background: var(--orange-fonce);
+    border-color: var(--encre);
+}
+button:active:not(:disabled),
+button[type="submit"]:active:not(:disabled) {
+    box-shadow:
+        inset 3px 3px 0 rgba(0, 0, 0, 0.28),
+        inset -3px -3px 0 rgba(255, 255, 255, 0.3);
+}
+button:focus-visible {
+    outline: 3px solid var(--moutarde);
+    outline-offset: 2px;
+}
+button:disabled {
+    cursor: wait;
+}
+button.secondaire {
+    background: var(--fiche);
+    color: var(--encre);
+    box-shadow:
+        inset -3px -3px 0 rgba(0, 0, 0, 0.12),
+        inset 3px 3px 0 #fff;
+}
+button.secondaire:hover:not(:disabled) {
+    background: var(--moutarde-pale);
+    color: var(--encre);
+}
+button.petit {
+    width: auto;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.7rem;
+    margin-bottom: 0;
+}
+button.large {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    font-size: 1rem;
+}
+
+/* ---------- Messages ---------- */
+.message {
+    margin-top: 1.25rem;
+    padding: 0.9rem 1rem 0.9rem 1.1rem;
+    border: 4px solid var(--encre);
+    box-shadow:
+        inset 0 0 0 3px rgba(255, 255, 255, 0.7),
+        inset 0 0 0 5px currentColor;
+    background: var(--fiche);
+    overflow-wrap: anywhere;
+}
+.message:empty {
+    display: none;
+}
+.message.info {
+    --fiche: var(--sarcelle-pale);
+    border-color: var(--sarcelle);
+}
+.message.succes {
+    --fiche: var(--olive-pale);
+    border-color: var(--olive);
+    color: #3f5320;
+}
+.message.erreur {
+    --fiche: var(--brique-pale);
+    border-color: var(--brique);
+    color: var(--brique);
+}
+.message.avertissement {
+    --fiche: var(--moutarde-pale);
+    border-color: var(--moutarde);
+    color: #7a4b00;
+}
+details summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* ---------- Résultats : liste des votes, détail et contrôles ---------- */
+.vote-liste {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+.vote-liste:hover {
+    transform: translate(-2px, -2px);
+}
+.resume-resultats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-family: var(--pixel);
+    font-size: 0.85rem;
+}
+/* Un vote = une pastille de la couleur de son option (mêmes couleurs que les résultats). */
+.pastille-option {
+    --couleur: var(--sarcelle);
+    padding: 0.1rem 0.5rem;
+    border: 2px solid var(--encre);
+    background: var(--couleur);
+    color: var(--fiche);
+    font-weight: 700;
+}
+.pastille-option.c1 {
+    --couleur: var(--orange);
+}
+.pastille-option.c2 {
+    --couleur: var(--moutarde);
+}
+.pastille-option.c3 {
+    --couleur: var(--olive);
+}
+.pastille-option.c4 {
+    --couleur: var(--prune);
+}
+.pastille-option.c5 {
+    --couleur: var(--brique);
+}
+/* Les contrôles : un tableau à cases, comme un formulaire papier. La phrase complète en infobulle. */
+table.tableau-cases {
+    width: 100%;
+    margin: 0.8rem 0 0;
+    border-collapse: collapse;
+    font-family: var(--pixel);
+    font-size: 0.8rem;
+}
+table.tableau-cases th,
+table.tableau-cases td {
+    padding: 0.25rem 0.6rem 0.25rem 0;
+    border: none;
+    border-bottom: 1px solid var(--filet);
+    background: transparent;
+}
+table.tableau-cases th {
+    border-bottom: 2px solid var(--encre);
+    text-align: left;
+}
+table.tableau-cases td:last-child,
+table.tableau-cases th:last-child {
+    padding-left: 2rem;
+    text-align: right;
+    white-space: nowrap;
+}
+table.tableau-cases td a {
+    margin-left: 0.4rem;
+    text-decoration: none;
+}
+.avec-motif {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.case-controle {
+    display: inline-grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 2px solid var(--encre);
+    background: var(--fiche);
+    font-weight: 700;
+}
+table.tableau-cases tr.ok .case-controle {
+    color: var(--olive);
+}
+table.tableau-cases tr.alerte td {
+    color: var(--brique);
+    font-weight: 700;
+}
+table.tableau-cases tr.alerte .case-controle {
+    border-color: var(--brique);
+}
+.frise-dates.deux-lignes {
+    height: 2.4rem;
+}
+
+/* ---------- En bref : 3 grands chiffres (autorisés, inscrits, votes) ---------- */
+.chiffres-bref {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 0.8rem;
+    border: 3px solid var(--encre);
+}
+.chiffres-bref div {
+    padding: 0.5rem;
+    text-align: center;
+}
+.chiffres-bref div + div {
+    border-left: 3px solid var(--encre);
+}
+.chiffres-bref span {
+    display: block;
+    font-family: var(--pixel);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: var(--encre-douce);
+}
+.chiffres-bref b {
+    font-family: var(--pixel);
+    font-size: 1.6rem;
+}
+
+/* ---------- Menu : toutes les pages, sous la barre du haut ---------- */
+.menu {
+    max-width: 66rem;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0 1.25rem 0.8rem;
+}
+.menu a {
+    padding: 0.3rem 0.8rem;
+    border: 3px solid var(--encre);
+    background: var(--fiche);
+    color: var(--encre);
+    font-family: var(--pixel);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+.menu a:hover {
+    background: var(--moutarde-pale);
+}
+.menu a.actif {
+    background: var(--encre);
+    color: var(--fiche);
+}
+
+/* ---------- Onglets (Résultats : En cours / Fermés) ---------- */
+.onglets {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1rem;
+    border-bottom: 4px solid var(--encre);
+}
+.onglets button {
+    width: auto;
+    margin: 0 0.3rem -4px 0;
+    padding: 0.4rem 1rem;
+    border: 4px solid var(--encre);
+    background: var(--fiche);
+    color: var(--encre);
+    box-shadow: none;
+    font-family: var(--pixel);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+.onglets button.actif {
+    background: var(--encre);
+    color: var(--fiche);
+}
+.nombre-onglet {
+    margin-left: 0.3rem;
+    opacity: 0.8;
+}
+
+/* ---------- Page du vote : une colonne, la bande de phase puis l'action ---------- */
+.page-vote {
+    max-width: 44rem;
+}
+/* La bande de phase n'est pas une boîte : une simple ligne au-dessus de l'isoloir. */
+.bandeau-phase {
+    margin: 0 0 0.8rem;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+}
+.bandeau-phase .tampon {
+    margin: 0;
+}
+.bandeau-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-left: auto;
+}
+.bandeau-actions a {
+    font-family: var(--pixel);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+.compte-a-rebours.grand {
+    font-size: 1rem;
+    font-weight: 700;
+}
+table.tableau-cases tr.ok .case-controle {
+    color: var(--olive);
+}
+
+/* ---------- Isoloir : la page du vote ---------- */
+/* L'isoloir n'a pas de cadre à lui : la carte d'action et le rideau ont déjà le leur. */
+.isoloir {
+    margin-bottom: 1rem;
+}
+.dessin-pixel {
+    width: auto;
+    height: 1rem;
+}
+.grand-dessin {
+    height: 4.5rem;
+}
+/* Rideau fermé : des plis verticaux, au centre le cadenas (ou l'urne scellée). */
+.rideau {
+    border: 4px solid var(--encre);
+    box-shadow: var(--double);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2.2rem 1.5rem;
+    text-align: center;
+    background: repeating-linear-gradient(to right, var(--prune-pale) 0 18px, var(--fiche) 18px 24px, var(--prune-pale) 24px 30px);
+}
+.rideau .grand-dessin {
+    color: var(--prune);
+}
+.rideau p {
+    margin: 0;
+    padding: 0.2rem 0.6rem;
+    background: var(--fiche);
+}
+.titre-rideau {
+    font-family: var(--pixel);
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: 3px solid var(--encre);
+}
+/* Rideau ouvert : l'action à gauche, l'urne à droite. */
+.cabine {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    padding: 0;
+    align-items: center;
+}
+.cabine-action > .carte {
+    margin: 0;
+}
+.cabine-urne {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0 1rem;
+    color: var(--moutarde);
+    font-family: var(--pixel);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+.cabine-urne span {
+    color: var(--encre-douce);
+}
+@media (max-width: 40rem) {
+    .cabine {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Organiser : les 4 transactions et leur coût ---------- */
+
+.options-liste {
+    margin: 0 0 0.4rem;
+    font-family: var(--pixel);
+    font-size: 0.8rem;
+    color: var(--encre-douce);
+}
+.cabine-urne .dans-liste {
+    max-width: 9rem;
+    text-align: center;
+    color: var(--olive);
+    font-weight: 700;
+}
+/* Le cadenas ouvert : en vert (vérifié), le pendant du cadenas fermé du rideau. */
+.cabine-urne .deverrouille {
+    color: var(--olive);
+}
+/* La ligne sous le titre de chaque page : le texte à gauche, « Rafraîchir » toujours à droite. */
+.ligne-sous-titre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+.bouton-rafraichir {
+    width: auto;
+    margin: 0;
+}
+
+/* ---------- Fil d'Ariane ---------- */
+.fil-ariane {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+    font-family: var(--pixel);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+.fil-ariane a {
+    font-weight: 700;
+    text-decoration: none;
+}
+.fil-ariane .ici {
+    color: var(--encre-douce);
+}
+
+
+/* ---------- Menu Résultats ▾ : deux choix, En cours / Fermés ---------- */
+.menu-deroulant {
+    position: relative;
+    display: flex;
+}
+/* « Résultats » et « ▾ » collés : un seul bouton en deux parties. */
+.menu-deroulant > a {
+    border-right: none;
+}
+.menu-deroulant > button.fleche {
+    padding: 0.3rem 0.5rem;
+}
+.menu-deroulant > button {
+    width: auto;
+    margin: 0;
+    padding: 0.3rem 0.8rem;
+    border: 3px solid var(--encre);
+    background: var(--fiche);
+    color: var(--encre);
+    box-shadow: none;
+    font-family: var(--pixel);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.menu-deroulant > button.actif {
+    background: var(--encre);
+    color: var(--fiche);
+}
+.menu-liste {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 4px);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 100%;
+    border: 3px solid var(--encre);
+    background: var(--fiche);
+    box-shadow: 4px 4px 0 var(--encre);
+}
+.menu .menu-liste a {
+    border: none;
+    white-space: nowrap;
+}
+.menu .menu-liste a + a {
+    border-top: 2px solid var(--filet);
+}
+/* Liste des votes : le titre, puis une seule ligne « [PHASE] jusqu'à 18 h 15 ». */
+.vote-liste h2 {
+    margin: 0 0 0.2rem;
+}
+.ligne-phase {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.4rem 0;
+    font-size: 0.85rem;
+}
+.ligne-phase .tampon {
+    margin: 0;
+}
+/* Cartes d'inscription et de vote : une phrase par ligne, avec un tiret. */
+.tirets {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+.tirets li {
+    margin: 0.25rem 0;
+    padding-left: 1.2rem;
+    list-style: none;
+    position: relative;
+}
+.tirets li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+}

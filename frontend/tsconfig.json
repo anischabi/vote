@@ -1,0 +1,7 @@
+// Deux parties, vérifiées séparément (npm run vue:types) :
+//  - tsconfig.app.json  : l'application (src/), dans le navigateur ;
+//  - tsconfig.node.json : configs de Vite et Playwright, et les tests, dans Node.
+{
+    "files": [],
+    "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.node.json" }]
+}

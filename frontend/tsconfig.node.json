@@ -1,0 +1,32 @@
+// Ce qui tourne dans Node : configs de Vite et Playwright, tests (tests/ et tests-pages/).
+{
+    "extends": "@vue/tsconfig/tsconfig.json",
+    "compilerOptions": {
+        "composite": true,
+        "tsBuildInfoFile": "./node_modules/.tmp/node.tsbuildinfo",
+        "noUncheckedIndexedAccess": true,
+        "lib": ["ESNext", "DOM"],
+        "types": ["node"],
+        // Les tests importent des services de src/, qui utilisent @/… pour leurs types.
+        "paths": { "@/*": ["./src/*"] }
+    },
+    "include": [
+        "vite.config.ts",
+        "playwright.config.ts",
+        "tests/**/*.ts",
+        "tests-pages/**/*.ts",
+        // Ce que les tests importent : services sans Vue de src/.
+        "src/reseaux.ts",
+        "src/modules/chaine/paymaster.ts",
+        "src/commun/erreurs.ts",
+        "src/commun/format.ts",
+        "src/modules/anonymat/secret.ts",
+        "src/modules/anonymat/garde-fous.ts",
+        "src/modules/envoi/args.ts",
+        "src/modules/organisation/validation.ts",
+        "src/modules/vote/phase.ts",
+        "src/modules/vote/controles.ts",
+        "src/modules/vote/frise.ts",
+        "src/modules/vote/types.ts"
+    ]
+}

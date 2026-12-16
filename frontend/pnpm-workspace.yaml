@@ -1,0 +1,7 @@
+# Réglages pnpm du frontend (npm ignore ce fichier).
+# esbuild (utilisé par tsx et Vite) a un script d'installation : il est autorisé.
+# allowBuilds : pnpm 11 et plus. onlyBuiltDependencies : pnpm 10.
+allowBuilds:
+  esbuild: true
+onlyBuiltDependencies:
+  - esbuild

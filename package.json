@@ -1,0 +1,11 @@
+{
+  "name": "vote",
+  "private": true,
+  "description": "Raccourcis pour lancer le backend et le frontend depuis la racine, avec npm ou pnpm (voir README.md)",
+  "scripts": {
+    "backend": "node lancer.mjs backend",
+    "frontend": "node lancer.mjs frontend",
+    "test:backend": "cd backend && forge test",
+    "test:frontend": "cd frontend && node --import tsx --test tests/*.test.ts"
+  }
+}

@@ -1,0 +1,23 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+remappings = [
+    "@semaphore-protocol/=node_modules/@semaphore-protocol/",
+    "@zk-kit/=node_modules/@zk-kit/",
+    "poseidon-solidity/=node_modules/poseidon-solidity/",
+    "@openzeppelin/=node_modules/@openzeppelin/",
+    "@account-abstraction/=node_modules/@account-abstraction/",
+]
+# Depuis Foundry 1.8, `new Vote(...)` dans un test est remplacé par le cheatcode `deployCode`,
+# dont le gas n'est pas compté par `gasleft()` : la mesure P4 (VoteMesureP4Test) devient fausse.
+# On désactive ce remplacement pour que le déploiement soit mesuré normalement.
+dynamic_test_linking = false
+
+# Les tests peuvent lire (seulement) test/donnees/ : la preuve faite par js/preuve.mjs.
+fs_permissions = [
+    { access = "read", path = "./test/donnees" },
+    { access = "write", path = "./erc4337-local.json" },
+]
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options

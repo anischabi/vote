@@ -1,0 +1,52 @@
+# Compiler files
+cache/
+out/
+
+# Ignores development broadcast logs
+!/backend/broadcast
+/backend/broadcast/*/31337/
+/backend/broadcast/**/dry-run/
+
+# Docs
+# docs/
+
+# Dotenv file
+.env
+.env.local
+.env.*.local
+node_modules/
+anvil-etat.json
+anvil-etat-*.json
+# Adresses des contrats ERC-4337 déployés sur anvil (script/PreparerERC4337.s.sol)
+erc4337-local.json
+# Journal du bundler Alto (script/erc4337/2-deployer-et-alto.sh)
+alto.log
+
+# Playwright : résultats et rapports des tests de pages
+test-results/
+playwright-report/
+
+# LaTeX : fichiers temporaires de compilation
+docs/**/*.aux
+docs/**/*.log
+docs/**/*.out
+docs/**/*.nav
+docs/**/*.snm
+docs/**/*.toc
+docs/**/*.out
+docs/**/*.fdb_latexmk
+docs/**/*.fls
+docs/**/*.synctex.gz
+docs/**/*.lof
+docs/**/*.lot
+texput.log
+
+# Frontend : version construite (npm run build, dans frontend/)
+frontend/dist/
+# Journal du backend lancé en arrière-plan (npm run dev > backend/backend.log)
+backend.log
+
+# Élection simulée : clés privées des votants automatiques et mesures brutes (backend/)
+election-simulee.json
+election-simulee-resultats.json
+election-simulee-adresses.txt

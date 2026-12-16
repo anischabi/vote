@@ -1,0 +1,36 @@
+{
+  "name": "vote-frontend",
+  "private": true,
+  "description": "Pages du vote anonyme (Vue 3, TypeScript)",
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "dev:sepolia": "vite --mode sepolia",
+    "types": "vue-tsc --build",
+    "build": "vue-tsc --build && vite build",
+    "build:sepolia": "vue-tsc --build && vite build --mode sepolia",
+    "publier": "bash scripts/publier-site.sh",
+    "test": "tsx --test tests/*.test.ts",
+    "test:pages": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@openzeppelin/merkle-tree": "^1.0.8",
+    "@picocss/pico": "^2.1.1",
+    "@semaphore-protocol/core": "^4.14.5",
+    "viem": "^2.58.6",
+    "vue": "^3.5.46",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.20.7",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/tsconfig": "^0.9.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8",
+    "vue-tsc": "^3.3.14"
+  }
+}
