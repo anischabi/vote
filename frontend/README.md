@@ -12,51 +12,29 @@ Les pages du vote (organiser un vote, s'inscrire, voter, résultats), en **Vue 3
 | 2 | Vite vérifie que l'ABI des contrats existe (`backend/out/`, produite par le backend) |
 | 3 | Les pages sur http://localhost:5173 |
 
-Le lien d'un vote est de la forme `http://localhost:5173/#/vote/0x…`.
+Les scrutins sont listés dans les pages « Voter » et « Résultats ». La page les retrouve dans les événements de Semaphore, sans serveur.
 
-Ce que les pages utilisent du backend :
-
-| Quoi | Où | Réglé dans |
-|---|---|---|
-| ABI des contrats | `backend/out/` (lue à la construction) | `vite.config.ts` (`@out`) |
-| anvil | http://127.0.0.1:8545 | `src/config.ts` (`RESEAU`) |
-| Semaphore | `0x9fE4…a6e0` | `src/config.ts` (`SEMAPHORE`) |
-| EntryPoint, fabrique | `0xCf7E…0Fc9`, `0xDc64…F6C9` | `src/config.ts` (`ENTRYPOINT`, `FABRIQUE`) |
-| Bundler (Alto) | http://127.0.0.1:4337 | `src/config.ts` (`BUNDLER`) |
+Les réglages de chaque réseau (adresses, RPC, bundler) sont dans `src/reseaux.ts`. `npm run dev` utilise anvil, `npm run dev:sepolia` utilise Sepolia. L'ABI des contrats est lue dans `backend/out/`.
 
 ## Les modules
 
 ```
 frontend/src/
-├── main.ts, App.vue, routeur.ts, config.ts, env.d.ts
+├── main.ts, App.vue, routeur.ts, config.ts, reseaux.ts, env.d.ts
 ├── commun/              format, erreurs lisibles, message de la page, style
 └── modules/
-    ├── chaine/          lire la blockchain : lecteur, heure, ABI, événements
-    ├── portefeuille/    MetaMask : connexion, réseau, compte connecté, en-tête
+    ├── chaine/          lire la chaîne : contrats, liste des scrutins, contrat payeur
+    ├── portefeuille/    portefeuille : connexion, réseau, compte connecté, en-tête
     ├── accueil/         page d'accueil
-    ├── organisation/    page « Organiser » : vérifications V1-V5, racine, déploiement, publication
-    ├── vote/            page du vote : état lu sur la chaîne, phase, infos, résultats
-    ├── inscription/     inscription (non anonyme)
-    ├── anonymat/        secret Semaphore tiré d'une signature, preuve
-    └── envoi/           les 3 façons d'envoyer la preuve, vérification du reçu
+    ├── organisation/    page « Organiser » : vérifications, racine, déploiements, dépôt, liste
+    ├── vote/            page d'un scrutin : état, phase, ligne du temps, contrôles
+    ├── inscription/     inscription gratuite par signature
+    ├── anonymat/        secret Semaphore tiré d'une signature, preuve ZK
+    ├── envoi/           vote par ERC-4337, vérification du reçu
+    └── resultats/       listes des scrutins, résultats, retrait du dépôt
 ```
 
-| Module | Fichier | Rôle |
-|---|---|---|
-| chaine | `client.ts` | Lecteur viem (sans MetaMask), heure de la blockchain |
-| chaine | `contrats.ts` | ABI (+ erreurs de Semaphore), lectures, événements, racine du groupe |
-| portefeuille | `metamask.ts` | `window.ethereum` : connexion, choix du réseau, changement de compte |
-| portefeuille | `useCompte.ts`, `EnteteApp.vue` | Le compte connecté, partagé par toutes les pages |
-| organisation | `validation.ts` | V1 à V5 avant tout envoi |
-| organisation | `creation.ts` | Racine des adresses, déploiement, liste publiée par paquets |
-| vote | `etat.ts`, `phase.ts`, `useVote.ts` | Tout ce que la chaîne dit d'un vote |
-| inscription | `inscription.ts` | Nouvelle identité, gardée avant l'envoi, puis `inscrire()` |
-| anonymat | `secret.ts` | Texte à signer (figé : vote, chaîne, site) ; secret = keccak256(signature). Rien n'est gardé |
-| anonymat | `identite.ts` | Signature dans MetaMask → identité → empreinte, fabrication de la preuve |
-| envoi | `erc4337.ts`, `args.ts` | Vote envoyé par une UserOperation (clé privée de vote neuve), payé par le paymaster du lien `?paymaster=` |
-| envoi | `verification.ts` | Le reçu contient-il un `AVote` avec notre nullifier ? |
-
-Une page Vue (`Page*.vue`) assemble des composants. Les composants (`<script setup lang="ts">`) appellent des fichiers `.ts` sans Vue (les services). Les services sans réseau sont testés dans Node (`tsx --test`).
+Une page Vue (`Page*.vue`) assemble des composants. Les composants appellent des fichiers `.ts` sans Vue (les services), testés dans Node.
 
 ## TypeScript
 
@@ -77,26 +55,22 @@ Les ABI viennent des JSON de `forge build` : TypeScript ne connaît pas les noms
 npm run types             # vérification des types (vue-tsc), aussi faite par npm run build
 ```
 
-## L'anonymat : ce qui vient du challenge Speedrun Ethereum
+## L'anonymat
 
-Référence : [speedrunethereum.com/challenge/zk-voting](https://speedrunethereum.com/challenge/zk-voting), citée dans la doc du projet.
-
-| Recommandation du challenge | Dans ce frontend |
+| Règle | Dans la page |
 |---|---|
-| Ne jamais voter depuis l'adresse d'inscription | Le vote part toujours d'un compte de vote neuf (ERC-4337) : aucune adresse du votant ne l'envoie |
-| Ne jamais alimenter le compte de vote depuis l'adresse d'inscription | Le compte de vote ne reçoit jamais d'ETH : le paymaster du vote paie |
-| Paymaster sur un vrai réseau | Fait (ERC-4337) : VotePaymaster.sol, déployé par la page « Organiser » avec le dépôt |
-| Montrer la taille du groupe | Nombre d'inscrits affiché dans les informations du vote |
-| Secret dans `localStorage` = sensible | Plus de secret stocké : il est recalculé à partir d'une signature du votant (même texte, même compte = même secret). Voter exige donc la clé privée du votant, sur n'importe quel navigateur |
-| Période d'inscription séparée | Déjà imposée par le contrat (I1, R4) |
-| Le bundler ne voit pas le secret | Il reçoit seulement la UserOperation (preuve ZK, aucune adresse du votant). Test : aucune requête de la page ne contient la signature, et rien n'est gardé dans le navigateur |
-| Adresse IP (non traitée par le challenge) | Le bundler la voit au moment du vote. `ARTEFACTS_ZK` (config.ts) permet de servir soi-même les fichiers du circuit, au lieu de les demander à snark-artifacts.pse.dev au moment du vote |
+| Ne jamais voter depuis l'adresse d'inscription | Le vote part d'un compte neuf (ERC-4337) |
+| Ne jamais alimenter le compte de vote depuis l'adresse d'inscription | Le compte de vote ne reçoit jamais d'ETH, le contrat payeur paie |
+| Ne pas garder le secret dans le navigateur | Il est recalculé à partir d'une signature du votant |
+| Séparer inscription et vote | Imposé par le contrat |
+
+Le bundler voit l'adresse IP du votant. `ARTEFACTS_ZK` (`src/config.ts`) permet de servir soi-même les fichiers du circuit.
 
 ## Tests
 
 ```
-npm test                  # services (TypeScript, via tsx) : V1-V5, dépôt, phases, texte signé et secret, arguments (8 tests)
-npm run test:pages        # pages, Playwright avec un faux MetaMask (tests-pages/faux-metamask.ts) (5 tests)
+npm test                  # services (TypeScript, via tsx)  : formulaire, dépôt, phases, secret, contrôles (14 tests)
+npm run test:pages        # pages, Playwright avec un faux MetaMask (tests-pages/faux-metamask.ts) (7 tests)
 ```
 
 Les tests de pages ont besoin du backend lancé (anvil, Semaphore, EntryPoint, Alto). Playwright démarre lui-même Vite. Deux réglages facultatifs :
@@ -104,10 +78,8 @@ Les tests de pages ont besoin du backend lancé (anvil, Semaphore, EntryPoint, A
 - `CHROME=/usr/bin/google-chrome` : utiliser un Chrome déjà installé.
 - `ARTEFACTS_ZK=dossier` : servir les fichiers du circuit depuis ce dossier (machine sans accès à snark-artifacts.pse.dev). Le dossier se récupère avec `npm pack @zk-kit/semaphore-artifacts@4.13.0`.
 
-| Test | Vérifie |
+| Fichier | Vérifie |
 |---|---|
-| création | déploiement, liste publiée, lien, « Anonymat faible » à 0 inscrit |
-| V3 | une seule option refusée, aucune transaction |
-| I2 | compte hors liste : pas de bouton d'inscription |
-| inscription par signature | le compte est inscrit, et rien n'est gardé dans le navigateur |
-| erc4337 | vote qui ouvre dans 30 s (heure réelle), Alice et Bob inscrits par signature ; sur un AUTRE navigateur, un compte non inscrit ne peut pas voter, puis Alice vote Oui (sa signature redonne son identité) ; Bob vote Non ; votes envoyés par Alto, dépôt du paymaster en baisse ; Alice qui revote : « déjà voté », rien de payé ; **aucune signature dans les requêtes** |
+| `organiser.spec.ts` | création complète, ancien nonce du portefeuille, une seule option refusée |
+| `inscription.spec.ts` | compte hors liste, inscription gratuite, contrat payeur retrouvé |
+| `erc4337.spec.ts` | inscription puis vote envoyés par Alto, second vote refusé, aucune adresse du votant |

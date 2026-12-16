@@ -4,10 +4,10 @@ Les contrats (Foundry) et les scripts.
 
 ```
 backend/
-├── src/            contrats : VoteAnonyme.sol (version anonyme), Vote.sol (version simple)
+├── src/            VoteAnonyme.sol (scrutin), VotePaymaster.sol (contrat payeur), Vote.sol (première version, sans anonymat)
 ├── test/           tests Foundry (+ test/donnees/ : preuves faites par js/)
 ├── script/         demarrer.mjs (npm start), déploiements Foundry, preparer-anvil.sh
-├── js/             scripts Node : preuves de test, scénario complet sans interface
+├── js/             scripts Node : preuves de test, élection simulée, tests de bout en bout
 ├── lib/forge-std/  bibliothèque de tests Foundry (sous-module git)
 ├── foundry.toml
 └── package.json    dépendances npm (Semaphore, OpenZeppelin, viem) et commandes
@@ -43,11 +43,15 @@ Le script (`script/demarrer.mjs`) n'utilise que Node et Foundry : il marche de l
 | `node js/scenario.mjs` | scénario complet sur anvil, sans interface (backend lancé) |
 | `node js/preuves-vote.mjs` | refait `test/donnees/preuves-vote.json` |
 
-## Tests ERC-4337 avec le vrai bundler (Alto)
+## Tests de bout en bout avec le bundler (Alto)
 
-| Commande | Ce qu'elle fait |
+| Fichier | Ce qu'il vérifie |
 |---|---|
-| `node --test js/partie1.test.mjs` | 4 tests : chacun vote depuis son propre compte (partie 1) |
-| `node --test js/erc4337.test.mjs` | 4 tests : votes par UserOperation, envoyés par Alto, payés par le paymaster |
+| `js/partie1.test.mjs` | 4 tests : chacun vote depuis son propre compte |
+| `js/erc4337.test.mjs` | 4 tests : votes par UserOperation, envoyés par Alto, payés par le contrat payeur |
 
-Ils demandent un anvil neuf avec les contrats de test : `bash script/erc4337/1-anvil.sh` puis `bash script/erc4337/2-deployer-et-alto.sh`.
+Ils demandent une seconde chaîne neuve avec les contrats de test. Les commandes exactes sont dans `.github/workflows/test.yml`.
+
+## Élection simulée
+
+`js/election-simulee.mjs` fait s'inscrire et voter de nombreux votants automatiques et mesure le gas, la latence et le temps de la preuve ZK. Son mode d'emploi est en tête du fichier.

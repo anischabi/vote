@@ -1,6 +1,14 @@
-# Vote anonyme
+# Vote anonyme et gratuit sur Ethereum
 
-Vote sur la blockchain où le résultat est public, mais pas qui a voté quoi (Semaphore).
+Projet du cours MGL850. Le résultat d'un scrutin est public, mais personne ne sait qui a voté quoi (Semaphore). Le votant ne paie rien : l'organisation paie son inscription et son vote (ERC-4337).
+
+## Essayer sans rien installer
+
+La version Sepolia (réseau de test) est en ligne : **https://anischabi.github.io/vote-site/**
+
+Il faut seulement un portefeuille dans le navigateur (ex. MetaMask) réglé sur Sepolia. Consulter les scrutins et voter ne demande aucun ETH. Créer un scrutin demande un peu d'ETH de test.
+
+## Lancer en local
 
 ```
 vote/
@@ -8,20 +16,20 @@ vote/
 └── frontend/   pages (Vue 3, TypeScript)
 ```
 
-## À installer une seule fois
+### À installer une seule fois
 
 | Outil | Vérifier | Installer |
 |---|---|---|
 | Node.js 22 ou plus | `node -v` | https://nodejs.org |
-| Foundry (forge, cast, anvil) | `forge --version` | Linux et macOS : `curl -L https://foundry.paradigm.xyz \| bash`, puis `foundryup` |
-| forge-std (sous-module git) | `ls backend/lib/forge-std` non vide | `git submodule update --init --recursive` |
+| Foundry 1.8.6 (forge, cast, anvil) | `forge --version` | `curl -L https://foundry.paradigm.xyz \| bash`, puis `foundryup --install 1.8.6` (sous Windows, dans Git Bash) |
+| Git, avec le sous-module forge-std | `ls backend/lib/forge-std` non vide | `git clone --recursive`, ou `git submodule update --init --recursive` |
 | pnpm (facultatif) | `pnpm -v` | npm suffit, pnpm marche aussi |
 
 Foundry s'installe dans `~/.foundry/bin`. Le lanceur du backend le trouve là même si le terminal ne le connaît pas encore.
 
 Les dépendances (npm ou pnpm) s'installent toutes seules à chaque lancement depuis la racine.
 
-## Lancer : une commande par partie
+### Une commande par partie
 
 Deux terminaux, ouverts à la racine du projet. Le backend d'abord.
 
@@ -54,6 +62,27 @@ Chaque adresse reçoit 100 ETH d'anvil au lancement. Les comptes d'anvil eux-mê
 ### L'état d'anvil est gardé
 
 anvil enregistre son état dans `backend/anvil-etat.json` en s'arrêtant (Semaphore, votes, soldes). Au prochain lancement, tout est retrouvé. Pour repartir d'une blockchain vide : arrêter le backend, supprimer ce fichier, relancer.
+
+## Tests
+
+| Tests | Commande | Besoin |
+|---|---|---|
+| Contrats (100 tests, 1 ignoré) | `npm run test:backend` | rien |
+| Services de la page (14 tests) | `npm run test:frontend` | dépendances installées |
+| Parcours complets dans un navigateur (7 tests) | dans `frontend/` : `npx playwright install chromium`, puis `npm run test:pages` | backend lancé |
+| Script d'élection simulée (9 tests) | dans `backend/` : `node --test js/election-simulee.test.mjs` | dépendances installées |
+
+Tous ces tests, et les tests de bout en bout avec le bundler, tournent aussi sur GitHub à chaque envoi (`.github/workflows/test.yml`).
+
+## Version Sepolia sur son ordinateur
+
+Elle demande une clé gratuite du bundler Pimlico (https://dashboard.pimlico.io), placée dans `frontend/.env.sepolia.local` :
+
+```
+VITE_PIMLICO_CLE=pim_...
+```
+
+Puis, dans `frontend/` : `npm run dev:sepolia`.
 
 ## Les commandes de chaque dossier
 
