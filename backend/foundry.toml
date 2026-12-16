@@ -2,6 +2,8 @@
 src = "src"
 out = "out"
 libs = ["lib"]
+# Version du compilateur fixée : mêmes résultats et même gas sur tous les ordinateurs.
+solc_version = "0.8.37"
 remappings = [
     "@semaphore-protocol/=node_modules/@semaphore-protocol/",
     "@zk-kit/=node_modules/@zk-kit/",
